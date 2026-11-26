@@ -1,9 +1,6 @@
 """
-settings.py - Shared Configuration & Constants
-Brick Breaker Project (Role 1: Project Structure & Integration)
-
-هذا الملف يحتوي على جميع الثوابت المشتركة في اللعبة.
-لا نكرر أي قيمة في ملفات أخرى، ويتم استيراد القيم من هنا لضمان سهولة التعديل.
+settings.py - الإعدادات والثوابت المشتركة للعبة Brick Breaker.
+يتم استيراد هذه الثوابت في جميع ملفات المشروع لضمان توحيد الأبعاد والألوان.
 """
 
 # ==========================================
@@ -12,62 +9,67 @@ Brick Breaker Project (Role 1: Project Structure & Integration)
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
 FPS = 60
-WINDOW_TITLE = "Brick Breaker - Computer Graphics & Game Project"
 
 # ==========================================
-# 2. لوحة الألوان الأساسية (Colors - RGB)
-# قيم الألوان تتراوح من 0 إلى 255
+# 2. الألوان الأساسية بنظام (R, G, B) - القيم من 0 إلى 255
 # ==========================================
-BLACK   = (0, 0, 0)
-WHITE   = (255, 255, 255)
-GRAY    = (128, 128, 128)
-RED     = (255, 75, 75)
-ORANGE  = (255, 165, 0)
-YELLOW  = (255, 215, 0)
-GREEN   = (50, 205, 50)
-BLUE    = (65, 105, 225)
-CYAN    = (0, 255, 255)
-MAGENTA = (255, 0, 255)
+COLOR_BLACK = (0, 0, 0)
+COLOR_WHITE = (255, 255, 255)
+COLOR_GRAY = (128, 128, 128)
+COLOR_RED = (239, 68, 68)
+COLOR_GREEN = (34, 197, 94)
+COLOR_BLUE = (59, 130, 246)
+COLOR_YELLOW = (234, 179, 8)
+COLOR_ORANGE = (249, 115, 22)
+COLOR_CYAN = (6, 182, 212)
+COLOR_PURPLE = (168, 85, 247)
 
-# ألوان عناصر اللعبة الافتراضية
-BACKGROUND_COLOR = (20, 20, 30)
-PADDLE_COLOR     = CYAN
-BALL_COLOR       = WHITE
-TEXT_COLOR       = WHITE
+# ألوان عناصر اللعبة المحددة
+BACKGROUND_COLOR = COLOR_BLACK
+PADDLE_COLOR = COLOR_BLUE
+BALL_COLOR = COLOR_WHITE
+TEXT_COLOR = COLOR_WHITE
+
+# قائمة بألوان الطوب لتنويع ألوان الصفوف
+BRICK_COLORS = [
+    COLOR_RED,
+    COLOR_ORANGE,
+    COLOR_YELLOW,
+    COLOR_GREEN,
+    COLOR_CYAN,
+    COLOR_PURPLE
+]
 
 # ==========================================
 # 3. إعدادات المضرب (Paddle Settings)
 # ==========================================
 PADDLE_WIDTH = 100
 PADDLE_HEIGHT = 15
-PADDLE_SPEED = 350.0  # سرعة حركة المضرب بالبكسل في الثانية
-PADDLE_START_Y = SCREEN_HEIGHT - 40  # المسافة من أعلى الشاشة
+PADDLE_SPEED = 400.0  # السرعة بالبكسل لكل ثانية
+PADDLE_INITIAL_Y = SCREEN_HEIGHT - 40  # يرتفع 40 بكسل عن قاع الشاشة
 
 # ==========================================
 # 4. إعدادات الكرة (Ball Settings)
 # ==========================================
 BALL_RADIUS = 8
-BALL_SPEED_X = 200.0  # السرعة الأفقية الابتدائية (pixels / sec)
-BALL_SPEED_Y = -250.0 # السرعة الرأسية الابتدائية (للأعلى سالب)
+BALL_SPEED_X = 220.0  # السرعة الابتدائية الأفقية
+BALL_SPEED_Y = -260.0  # السرعة الابتدائية الرأسية (سالبة لتنطلق لأعلى)
 
 # ==========================================
-# 5. إعدادات الطوب (Bricks Settings)
+# 5. إعدادات الطوب والشبكة (Brick & Grid Settings)
 # ==========================================
 BRICK_ROWS = 5
 BRICK_COLS = 8
-BRICK_GAP = 6          # المسافة الفاصلة بين الطوب
-BRICK_OFFSET_TOP = 60  # المسافة بين أول صف وأعلى الشاشة
-BRICK_OFFSET_LEFT = 35 # المسافة بين أول عمود ويسار الشاشة
+BRICK_WIDTH = 64
+BRICK_HEIGHT = 20
+BRICK_PADDING = 8     # المسافة بين كل طوبة وأخرى
+BRICK_OFFSET_TOP = 60 # مسافة البداية من أعلى الشاشة
+# مسافة البداية من اليسار ليتم توسيط شبكة الطوب داخل الشاشة
+BRICK_OFFSET_LEFT = (SCREEN_WIDTH - (BRICK_COLS * BRICK_WIDTH + (BRICK_COLS - 1) * BRICK_PADDING)) // 2
 
-# حساب عرض وارتفاع الطوبة ديناميكياً لتناسب الشاشة
-BRICK_WIDTH = (SCREEN_WIDTH - (2 * BRICK_OFFSET_LEFT) - ((BRICK_COLS - 1) * BRICK_GAP)) // BRICK_COLS
-BRICK_HEIGHT = 18
-
-# ألوان صفوف الطوب (من الأعلى للأسفل)
-BRICK_ROW_COLORS = [
-    RED,
-    ORANGE,
-    YELLOW,
-    GREEN,
-    BLUE
-]
+# ==========================================
+# 6. إعدادات حالة اللعبة (Game State Settings)
+# ==========================================
+INITIAL_LIVES = 3
+INITIAL_SCORE = 0
+POINTS_PER_BRICK = 10

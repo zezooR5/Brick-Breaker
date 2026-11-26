@@ -1,18 +1,21 @@
 """
-circle.py - Role 3: Circle Drawing
-مسؤولية العضو الخاص برسم الدوائر على مستوى البكسل.
+circle.py - مسؤولية العضو رقم 3 (Drawing Primitives - Circles)
+يحتوي على خوارزميات رسم الدوائر (تستخدم غالباً لرسم الكرة).
 """
 
 def draw_circle(surface, cx, cy, r, color):
     """
-    رسم محيط دائرة مركزها (cx, cy) ونصف قطرها r (مثل Midpoint Circle Algorithm).
-
-    Args:
-        surface: سطح الرسم (pygame.Surface).
-        cx (int): إحداثي X لمركز الدائرة.
-        cy (int): إحداثي Y لمركز الدائرة.
-        r (int): نصف قطر الدائرة.
-        color (tuple): لون المحيط بصيغة RGB.
+    رسم دائرة بالاعتماد على نقطة المركز ونصف القطر.
+    
+    المدخلات:
+        surface: السطح المطلوب الرسم عليه (pygame.Surface)
+        cx: الإحداثي الأفقي لمركز الدائرة (int)
+        cy: الإحداثي الرأسي لمركز الدائرة (int)
+        r: نصف قطر الدائرة (int)
+        color: لون الدائرة بنظام RGB مثل (255, 255, 255)
+        
+    المخرجات:
+        None
     """
-    # TODO (Role 3): تنفيذ خوارزمية رسم الدائرة وتلوين البكسلات المتناظرة (8-way symmetry)
+    # TODO (Role 3): تطبيق خوارزمية رسم الدائرة (مثل Midpoint Circle Algorithm أو Bresenham's Circle)
     pass

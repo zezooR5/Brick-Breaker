@@ -1,61 +1,43 @@
 """
-display.py - Role 8: Rendering & Display
-مسؤولية العضو الخاص برسم المشهد بالكامل على الشاشة بالاعتماد على دوال الرسم.
+display.py - مسؤولية العضو رقم 8 (Rendering & Scene Presentation)
+مسؤول عن رسم المشهد كاملاً (الخلفية، الطوب، المضرب، الكرة، والنصوص).
 """
+
 import pygame
 import settings
-import lines
-import circle
-import fill
 
 def draw_scene(screen, state):
     """
-    مسح الشاشة ورسم جميع عناصر اللعبة (المضرب، الكرة، الطوب، النتيجة، النصوص).
-
-    Args:
-        screen (pygame.Surface): سطح نافذة اللعبة الرئيسي.
-        state (dict): قاموس حالة اللعبة التي تم الحصول عليها من game_state.
+    رسم جميع عناصر اللعبة على الشاشة بحسب حالتها الحالية.
+    
+    المدخلات:
+        screen: نافذة العرض الرئيسية (pygame.Surface)
+        state: قاموس حالة اللعبة الحالي (المضرب، الكرة، الطوب، النقاط، المحاولات...)
+        
+    المخرجات:
+        None
     """
-    # مسح الشاشة بلون الخلفية
+    # 1. مسح الشاشة بلون الخلفية
     screen.fill(settings.BACKGROUND_COLOR)
 
-    # TODO (Role 8): استدعاء دوال الرسم المخصصة:
-    # 1. رسم الطوب: تكرار على state['bricks']، ورسم الطوب الحي فقط باستخدام lines.draw_rect أو fill.fill_shape
-    # 2. رسم المضرب: رسم المستطيل باستخدام lines.draw_rect ثم تعبئته بواسطة fill.fill_shape
-    # 3. رسم الكرة: رسم دائرة الكرة باستخدام circle.draw_circle ثم تعبئتها
-    # 4. كتابة النصوص (النتيجة، المحاولات، الفوز والخسارة)
+    # TODO (Role 8): استدعاء دوال الرسم (من lines.py, circle.py, fill.py) لرسم:
+    # - المضرب (state['paddle'])
+    # - الكرة (state['ball'])
+    # - الطوب النشط (state['bricks'])
+    # - شريط النقاط والفرص (state['score'], state['lives'])
+    # - رسائل الفوز أو الخسارة عند تحقق state['game_over'] أو state['game_won']
 
-    # ========================================================
-    # رسم تجريبي مؤقت (Fallback) لضمان رؤية العناصر في المرحلة الأولى
-    # عند اكتمال دوال الرسم المخصصة من الزملاء، يمكن تفعيل استدعاءاتها بدلاً من هذا الرسم المؤقت
-    # ========================================================
-    _draw_temporary_preview(screen, state)
+    # رسم مؤقت وبسيط جداً باستخدام دوال pygame المباشرة للتأكد من أن الشاشة تعمل
+    # (سيتم استبدال هذا الجزء من قبل صاحب الدور رقم 8 بالدوال الرياضية للفريق)
+    paddle = state['paddle']
+    pygame.draw.rect(screen, settings.PADDLE_COLOR, 
+                     (int(paddle['x']), int(paddle['y']), int(paddle['w']), int(paddle['h'])))
 
+    ball = state['ball']
+    pygame.draw.circle(screen, settings.BALL_COLOR, 
+                       (int(ball['x']), int(ball['y'])), int(ball['r']))
 
-def _draw_temporary_preview(screen, state):
-    """
-    رسم تجريبي بسيط باستخدام pygame الافتراضية حتى يرى مطور الهيكل العناصر بوضوح
-    دون الاعتماد على دوال زملائه التي لم تُكتب بعد.
-    """
-    # رسم الطوب الحي
-    for brick in state.get('bricks', []):
+    for brick in state['bricks']:
         if brick.get('alive', True):
-            rect = pygame.Rect(int(brick['x']), int(brick['y']), int(brick['w']), int(brick['h']))
-            pygame.draw.rect(screen, brick['color'], rect)
-            pygame.draw.rect(screen, settings.BLACK, rect, 1)
-
-    # رسم المضرب
-    paddle = state.get('paddle', {})
-    if paddle:
-        p_rect = pygame.Rect(int(paddle['x']), int(paddle['y']), int(paddle['w']), int(paddle['h']))
-        pygame.draw.rect(screen, settings.PADDLE_COLOR, p_rect)
-
-    # رسم الكرة
-    ball = state.get('ball', {})
-    if ball:
-        pygame.draw.circle(
-            screen,
-            settings.BALL_COLOR,
-            (int(ball['x']), int(ball['y'])),
-            int(ball['r'])
-        )
+            pygame.draw.rect(screen, brick.get('color', settings.COLOR_RED),
+                             (int(brick['x']), int(brick['y']), int(brick['w']), int(brick['h'])))
