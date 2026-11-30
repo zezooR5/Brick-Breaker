@@ -15,7 +15,6 @@ def fill_shape(surface, x, y, fill_color, border_color):
 
     stack = [(x, y)]
 
-    # Color the starting point
     surface.set_at((x, y), fill_color)
 
     while stack:
@@ -26,7 +25,11 @@ def fill_shape(surface, x, y, fill_color, border_color):
             (current_x + 1, current_y),
             (current_x - 1, current_y),
             (current_x, current_y + 1),
-            (current_x, current_y - 1)
+            (current_x, current_y - 1),
+            (current_x + 1, current_y + 1),
+            (current_x - 1, current_y - 1),
+            (current_x + 1, current_y - 1),
+            (current_x - 1, current_y + 1)
         ]
 
         for nx, ny in neighbors:
