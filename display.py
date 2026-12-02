@@ -26,42 +26,63 @@ def draw_text(screen, text, size, color, cx, cy):
     screen.blit(surface, rect)
 
 
-def draw_background(screen):
-    """رسم خلفية فضائية بسيطة بنجوم وأشكال هندسية."""
-    screen.fill((10, 14, 35))
+def draw_background(screen, level=1):
+    """رسم خلفيات متنوعة تتغير مع كل مستوى (Space, Cyber Grid, Mars, Emerald Tech)."""
+    theme = ((level - 1) % 4) + 1
+    w, h = settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT
 
-    # نجوم صغيرة
-    for sx, sy in STARS:
-        set_pixel(screen, sx, sy, settings.COLOR_WHITE)
-        set_pixel(screen, sx + 1, sy, settings.COLOR_GRAY)
+    if theme == 1:
+        # 1. خلفية الفضاء العميق
+        screen.fill((10, 14, 35))
+        for sx, sy in STARS:
+            set_pixel(screen, sx, sy, settings.COLOR_WHITE)
+            set_pixel(screen, sx + 1, sy, settings.COLOR_GRAY)
+        for cx, cy, col in [
+            (150, 130, settings.COLOR_CYAN),
+            (490, 290, settings.COLOR_YELLOW),
+            (260, 390, settings.COLOR_PURPLE),
+        ]:
+            draw_line(screen, cx - 4, cy, cx + 4, cy, col)
+            draw_line(screen, cx, cy - 4, cx, cy + 4, col)
+        draw_circle(screen, 540, 110, 26, (40, 60, 120))
+        draw_line(screen, 505, 118, 575, 102, settings.COLOR_PURPLE)
+        draw_circle(screen, 85, 290, 16, (50, 80, 130))
 
-    # نجوم متقاطعة (أشكال +) بألوان مختلفة
-    for cx, cy, col in [
-        (150, 130, settings.COLOR_CYAN),
-        (490, 290, settings.COLOR_YELLOW),
-        (260, 390, settings.COLOR_PURPLE),
-        (370, 150, settings.COLOR_CYAN),
-        (110, 380, settings.COLOR_YELLOW),
-    ]:
-        draw_line(screen, cx - 4, cy, cx + 4, cy, col)
-        draw_line(screen, cx, cy - 4, cx, cy + 4, col)
+    elif theme == 2:
+        # 2. خلفية شبكة السايبر (Cyber Neon Grid)
+        screen.fill((18, 10, 35))
+        for gx in range(40, w, 60):
+            draw_line(screen, gx, 0, gx, h, (40, 22, 75))
+        for gy in range(40, h, 60):
+            draw_line(screen, 0, gy, w, gy, (40, 22, 75))
+        for dx, dy in [(210, 250), (430, 350), (570, 210)]:
+            draw_line(screen, dx, dy - 8, dx + 8, dy, settings.COLOR_CYAN)
+            draw_line(screen, dx + 8, dy, dx, dy + 8, settings.COLOR_CYAN)
+            draw_line(screen, dx, dy + 8, dx - 8, dy, settings.COLOR_CYAN)
+            draw_line(screen, dx - 8, dy, dx, dy - 8, settings.COLOR_CYAN)
 
-    # أشكال معين (Diamonds) صغيرة في الخلفية
-    for dx, dy in [(210, 250), (430, 350), (570, 210)]:
-        draw_line(screen, dx, dy - 6, dx + 6, dy, (60, 90, 140))
-        draw_line(screen, dx + 6, dy, dx, dy + 6, (60, 90, 140))
-        draw_line(screen, dx, dy + 6, dx - 6, dy, (60, 90, 140))
-        draw_line(screen, dx - 6, dy, dx, dy - 6, (60, 90, 140))
+    elif theme == 3:
+        # 3. خلفية المريخ والشهب (Mars Horizon)
+        screen.fill((30, 12, 18))
+        for sx, sy in STARS:
+            set_pixel(screen, sx, sy, settings.COLOR_ORANGE)
+        draw_circle(screen, 140, 130, 35, (140, 50, 30))
+        draw_circle(screen, 130, 120, 8, (180, 80, 50))
+        draw_circle(screen, 520, 320, 18, (120, 60, 40))
+        # شهب مائلة
+        draw_line(screen, 420, 60, 470, 100, settings.COLOR_YELLOW)
+        draw_line(screen, 260, 340, 310, 380, settings.COLOR_ORANGE)
 
-    # كوكب كبير بحلقة في أعلى اليمين
-    draw_circle(screen, 540, 110, 26, (40, 60, 120))
-    draw_line(screen, 505, 118, 575, 102, settings.COLOR_PURPLE)
-    draw_line(screen, 508, 122, 572, 106, (100, 70, 160))
-
-    # قمر/كوكب صغير في اليسار
-    draw_circle(screen, 85, 290, 16, (50, 80, 130))
-    draw_circle(screen, 80, 286, 4, (30, 50, 90))
-    draw_circle(screen, 91, 295, 3, (30, 50, 90))
+    else:
+        # 4. خلفية التكنولوجيا الخضراء (Emerald Tech)
+        screen.fill((8, 28, 28))
+        for gx in range(80, w, 120):
+            draw_line(screen, gx, 20, gx, h - 20, (18, 55, 55))
+        for cx, cy in [(160, 200), (320, 260), (480, 200)]:
+            draw_circle(screen, cx, cy, 20, (25, 90, 80))
+            draw_circle(screen, cx, cy, 10, (40, 130, 110))
+        for sx, sy in STARS:
+            set_pixel(screen, sx, sy, settings.COLOR_GREEN)
 
 
 def draw_bricks(screen, bricks):
@@ -124,7 +145,7 @@ def draw_scene(screen, state):
     المخرجات:
         None
     """
-    draw_background(screen)
+    draw_background(screen, state.get("level", 1))
 
     if state.get("game_over", False):
         draw_game_over(screen, state.get("score", 0))
