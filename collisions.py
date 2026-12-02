@@ -3,6 +3,16 @@ collisions.py - مسؤولية العضو رقم 6 (Collision Detection)
 يحتوي على فحص وتحديد التصادمات (الكرة مع الجدران، المضرب، والطوب).
 """
 
+
+def _circle_rect_collision(ball, rect):
+    """دالة مساعدة لفحص التصادم بين دائرة الكرة ومستطيل (مضرب أو طوبة)."""
+    closest_x = max(rect["x"], min(ball["x"], rect["x"] + rect["w"]))
+    closest_y = max(rect["y"], min(ball["y"], rect["y"] + rect["h"]))
+    dx = ball["x"] - closest_x
+    dy = ball["y"] - closest_y
+    return (dx * dx + dy * dy) <= (ball["r"] * ball["r"])
+
+
 def hit_wall(ball, w, h):
     """
     فحص تصادم الكرة مع جدران الشاشة الأربعة (أعلى، يمين، يسار، وقاع).
@@ -19,7 +29,18 @@ def hit_wall(ball, w, h):
             - 'bottom' في حال سقوط الكرة من الأسفل
             - None في حال عدم وجود تصادم
     """
-    # TODO (Role 6): فحص أطراف الكرة (x - r, x + r, y - r, y + r) مع حدود الشاشة
+    r = ball["r"]
+    if ball["x"] - r <= 0:
+        ball["x"] = float(r)
+        return "left"
+    if ball["x"] + r >= w:
+        ball["x"] = float(w - r)
+        return "right"
+    if ball["y"] - r <= 0:
+        ball["y"] = float(r)
+        return "top"
+    if ball["y"] + r >= h:
+        return "bottom"
     return None
 
 
@@ -34,8 +55,7 @@ def hit_paddle(ball, paddle):
     المخرجات:
         bool: True إذا حدث تصادم بين الكرة والمضرب، و False إذا لم يحدث
     """
-    # TODO (Role 6): فحص التداخل بين دائرة الكرة ومستطيل المضرب
-    return False
+    return _circle_rect_collision(ball, paddle)
 
 
 def hit_brick(ball, brick):
@@ -49,5 +69,6 @@ def hit_brick(ball, brick):
     المخرجات:
         bool: True إذا اصطدمت الكرة بطوبة حية (alive == True)، و False في غير ذلك
     """
-    # TODO (Role 6): التحقق أولاً من brick['alive'] ثم فحص التصادم
-    return False
+    if not brick.get("alive", True):
+        return False
+    return _circle_rect_collision(ball, brick)

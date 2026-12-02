@@ -4,6 +4,8 @@ game_state.py - مسؤولية العضو رقم 7 (Game State Management)
 """
 
 import settings
+from motion import move_ball, move_paddle
+from collisions import hit_wall, hit_paddle, hit_brick
 
 
 def new_game():
@@ -110,8 +112,34 @@ def update(state, direction, dt):
     if state['paused'] or state['game_over'] or state['game_won']:
         return state
 
-    # TODO (Role 7): عند اكتمال motion.py و collisions.py يتم استدعاؤهم هنا
-    # واستخدام remove_brick(state, brick) و lose_life(state)
+    # 1. تحريك المضرب والكرة
+    move_paddle(state['paddle'], direction, dt, settings.SCREEN_WIDTH)
+    move_ball(state['ball'], dt)
+
+    # 2. فحص التصادم مع الجدران
+    wall = hit_wall(state['ball'], settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT)
+    if wall in ('left', 'right'):
+        state['ball']['vx'] *= -1
+    elif wall == 'top':
+        state['ball']['vy'] *= -1
+    elif wall == 'bottom':
+        lose_life(state)
+        if not is_lose(state):
+            state['ball']['x'] = settings.SCREEN_WIDTH / 2.0
+            state['ball']['y'] = float(settings.PADDLE_INITIAL_Y - settings.BALL_RADIUS - 2)
+            state['ball']['vx'] = settings.BALL_SPEED_X
+            state['ball']['vy'] = settings.BALL_SPEED_Y
+
+    # 3. فحص التصادم مع المضرب
+    if hit_paddle(state['ball'], state['paddle']):
+        state['ball']['vy'] = -abs(state['ball']['vy'])
+
+    # 4. فحص التصادم مع الطوب
+    for brick in state['bricks']:
+        if brick['alive'] and hit_brick(state['ball'], brick):
+            remove_brick(state, brick)
+            state['ball']['vy'] *= -1
+            break
 
     state['game_won'] = is_win(state)
     state['game_over'] = is_lose(state)
