@@ -35,15 +35,33 @@ def draw_background(screen):
         set_pixel(screen, sx, sy, settings.COLOR_WHITE)
         set_pixel(screen, sx + 1, sy, settings.COLOR_GRAY)
 
-    # نجوم متقاطعة (أشكال +)
-    for cx, cy in [(150, 130), (490, 290), (260, 390)]:
-        draw_line(screen, cx - 4, cy, cx + 4, cy, settings.COLOR_CYAN)
-        draw_line(screen, cx, cy - 4, cx, cy + 4, settings.COLOR_CYAN)
+    # نجوم متقاطعة (أشكال +) بألوان مختلفة
+    for cx, cy, col in [
+        (150, 130, settings.COLOR_CYAN),
+        (490, 290, settings.COLOR_YELLOW),
+        (260, 390, settings.COLOR_PURPLE),
+        (370, 150, settings.COLOR_CYAN),
+        (110, 380, settings.COLOR_YELLOW),
+    ]:
+        draw_line(screen, cx - 4, cy, cx + 4, cy, col)
+        draw_line(screen, cx, cy - 4, cx, cy + 4, col)
 
-    # كوكب بسيط بحلقة في الخلفية
+    # أشكال معين (Diamonds) صغيرة في الخلفية
+    for dx, dy in [(210, 250), (430, 350), (570, 210)]:
+        draw_line(screen, dx, dy - 6, dx + 6, dy, (60, 90, 140))
+        draw_line(screen, dx + 6, dy, dx, dy + 6, (60, 90, 140))
+        draw_line(screen, dx, dy + 6, dx - 6, dy, (60, 90, 140))
+        draw_line(screen, dx - 6, dy, dx, dy - 6, (60, 90, 140))
+
+    # كوكب كبير بحلقة في أعلى اليمين
     draw_circle(screen, 540, 110, 26, (40, 60, 120))
     draw_line(screen, 505, 118, 575, 102, settings.COLOR_PURPLE)
     draw_line(screen, 508, 122, 572, 106, (100, 70, 160))
+
+    # قمر/كوكب صغير في اليسار
+    draw_circle(screen, 85, 290, 16, (50, 80, 130))
+    draw_circle(screen, 80, 286, 4, (30, 50, 90))
+    draw_circle(screen, 91, 295, 3, (30, 50, 90))
 
 
 def draw_bricks(screen, bricks):
