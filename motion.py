@@ -3,6 +3,9 @@ motion.py - مسؤولية العضو رقم 5 (Physics & Motion)
 يحتوي على حسابات حركة الكرة والمضرب بناءً على فرق الوقت (dt).
 """
 
+import settings
+
+
 def move_ball(ball, dt):
     """
     تحديث موقع الكرة بالاعتماد على سرعتها وفرق الوقت (dt).
@@ -14,9 +17,8 @@ def move_ball(ball, dt):
     المخرجات:
         ball: نفس القاموس بعد تحديث x و y
     """
-    # TODO (Role 5): تحديث إحداثيات الكرة:
-    # ball['x'] += ball['vx'] * dt
-    # ball['y'] += ball['vy'] * dt
+    ball["x"] += ball["vx"] * dt
+    ball["y"] += ball["vy"] * dt
     return ball
 
 
@@ -33,7 +35,13 @@ def move_paddle(paddle, direction, dt, screen_w):
     المخرجات:
         paddle: نفس القاموس بعد تحديث إحداثي x
     """
-    # TODO (Role 5): تحريك المضرب مع مراعاة سرعته وحدود الشاشة:
-    # paddle['x'] += direction * paddle['speed'] * dt
-    # منع الخروج: التأكد أن paddle['x'] بين 0 و (screen_w - paddle['w'])
+    speed = paddle.get("speed", settings.PADDLE_SPEED)
+    paddle["x"] += direction * speed * dt
+
+    if paddle["x"] < 0:
+        paddle["x"] = 0
+
+    if paddle["x"] + paddle["w"] > screen_w:
+        paddle["x"] = screen_w - paddle["w"]
+
     return paddle

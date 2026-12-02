@@ -5,6 +5,7 @@ game_state.py - مسؤولية العضو رقم 7 (Game State Management)
 
 import settings
 
+
 def new_game():
     """
     إنشاء وتهيئة حالة جديدة للعبة بكامل عناصرها.
@@ -20,8 +21,6 @@ def new_game():
             - game_won: هل فاز اللاعب بكسر كل الطوب (bool)
             - paused: هل اللعبة متوقفة مؤقتاً (bool)
     """
-    # TODO (Role 7): بناء الحالة الابتدائية الكاملة.
-    # تم وضع بيانات افتراضية قياسية ليعمل المشروع فوراً دون انهيار.
     paddle = {
         'x': (settings.SCREEN_WIDTH - settings.PADDLE_WIDTH) / 2.0,
         'y': float(settings.PADDLE_INITIAL_Y),
@@ -65,6 +64,37 @@ def new_game():
     }
 
 
+def remove_brick(state, brick):
+    """إزالة طوبة واحدة وزيادة النقاط."""
+    if brick['alive']:
+        brick['alive'] = False
+        state['score'] += settings.POINTS_PER_BRICK
+
+
+def lose_life(state):
+    """إنقاص عدد الفرص بمقدار 1."""
+    state['lives'] -= 1
+
+
+def bricks_left(state):
+    """حساب عدد الطوب المتبقي على قيد الحياة."""
+    count = 0
+    for b in state['bricks']:
+        if b['alive']:
+            count += 1
+    return count
+
+
+def is_win(state):
+    """التحقق من الفوز (عدم وجود طوب متبقي)."""
+    return bricks_left(state) == 0
+
+
+def is_lose(state):
+    """التحقق من الخسارة (نفاد الفرص)."""
+    return state['lives'] <= 0
+
+
 def update(state, direction, dt):
     """
     تحديث حالة اللعبة في كل إطار (Frame) بالاعتماد على مدخلات اللاعب والتصادمات.
@@ -77,6 +107,12 @@ def update(state, direction, dt):
     المخرجات:
         state: قاموس الحالة بعد التحديث
     """
-    # TODO (Role 7): دمج دوال motion و collisions مع حالة اللعبة وتحديث النقاط والفرص.
-    # السطر التجريبي المؤقت يضمن بقاء المشروع يعمل ريثما يستكمل العضو دوره:
+    if state['paused'] or state['game_over'] or state['game_won']:
+        return state
+
+    # TODO (Role 7): عند اكتمال motion.py و collisions.py يتم استدعاؤهم هنا
+    # واستخدام remove_brick(state, brick) و lose_life(state)
+
+    state['game_won'] = is_win(state)
+    state['game_over'] = is_lose(state)
     return state
