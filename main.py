@@ -43,6 +43,11 @@ def main():
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     running = False
+                elif event.key == pygame.K_SPACE:
+                    if state.get("game_won"):
+                        state = new_game(level=state.get("level", 1) + 1, score=state.get("score", 0))
+                    elif state.get("game_over"):
+                        state = new_game(level=1)
 
         # ب) قراءة حركة اللاعب من لوحة المفاتيح
         keys = pygame.key.get_pressed()

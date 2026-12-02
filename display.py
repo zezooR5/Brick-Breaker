@@ -101,16 +101,16 @@ def draw_game_over(screen, score):
     cy = settings.SCREEN_HEIGHT // 2
     draw_text(screen, "GAME OVER", 56, settings.COLOR_RED, cx, cy - 40)
     draw_text(screen, f"FINAL SCORE: {score}", 32, settings.COLOR_WHITE, cx, cy + 10)
-    draw_text(screen, "PRESS ESC TO EXIT", 24, settings.COLOR_YELLOW, cx, cy + 60)
+    draw_text(screen, "PRESS SPACE TO PLAY AGAIN | ESC TO EXIT", 22, settings.COLOR_YELLOW, cx, cy + 60)
 
 
 def draw_win(screen, score):
     """رسم شاشة الفوز."""
     cx = settings.SCREEN_WIDTH // 2
     cy = settings.SCREEN_HEIGHT // 2
-    draw_text(screen, "YOU WIN!", 56, settings.COLOR_GREEN, cx, cy - 40)
-    draw_text(screen, f"FINAL SCORE: {score}", 32, settings.COLOR_WHITE, cx, cy + 10)
-    draw_text(screen, "PRESS ESC TO EXIT", 24, settings.COLOR_YELLOW, cx, cy + 60)
+    draw_text(screen, "LEVEL COMPLETE!", 52, settings.COLOR_GREEN, cx, cy - 40)
+    draw_text(screen, f"SCORE: {score}", 32, settings.COLOR_WHITE, cx, cy + 10)
+    draw_text(screen, "PRESS SPACE FOR NEXT LEVEL | ESC TO EXIT", 22, settings.COLOR_YELLOW, cx, cy + 60)
 
 
 def draw_scene(screen, state):
@@ -146,6 +146,7 @@ def draw_scene(screen, state):
     draw_paddle(screen, state["paddle"])
     draw_ball(screen, state["ball"])
 
-    # شريط النقاط والفرص
+    # شريط النقاط والمستوى والفرص
     draw_text(screen, f"SCORE: {state.get('score', 0)}", 26, settings.COLOR_WHITE, 85, 30)
+    draw_text(screen, f"LEVEL: {state.get('level', 1)}", 26, settings.COLOR_CYAN, w // 2, 30)
     draw_text(screen, f"LIVES: {state.get('lives', 0)}", 26, settings.COLOR_YELLOW, w - 85, 30)

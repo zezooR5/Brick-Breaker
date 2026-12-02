@@ -8,41 +8,21 @@ from motion import move_ball, move_paddle
 from collisions import hit_wall, hit_paddle, hit_brick
 
 
-def new_game():
-    """
-    إنشاء وتهيئة حالة جديدة للعبة بكامل عناصرها.
-    
-    المخرجات:
-        dict: قاموس يحتوي على:
-            - ball: بيانات الكرة (x, y, vx, vy, r)
-            - paddle: بيانات المضرب (x, y, w, h, speed)
-            - bricks: قائمة بجميع قواميس الطوب
-            - score: النقاط الحالية
-            - lives: عدد الفرص المتبقية
-            - game_over: هل انتهت اللعبة بالخسارة (bool)
-            - game_won: هل فاز اللاعب بكسر كل الطوب (bool)
-            - paused: هل اللعبة متوقفة مؤقتاً (bool)
-    """
-    paddle = {
-        'x': (settings.SCREEN_WIDTH - settings.PADDLE_WIDTH) / 2.0,
-        'y': float(settings.PADDLE_INITIAL_Y),
-        'w': settings.PADDLE_WIDTH,
-        'h': settings.PADDLE_HEIGHT,
-        'speed': settings.PADDLE_SPEED
-    }
-
-    ball = {
-        'x': settings.SCREEN_WIDTH / 2.0,
-        'y': float(settings.PADDLE_INITIAL_Y - settings.BALL_RADIUS - 2),
-        'vx': settings.BALL_SPEED_X,
-        'vy': settings.BALL_SPEED_Y,
-        'r': settings.BALL_RADIUS
-    }
-
+def create_bricks(level):
+    """إنشاء شبكة الطوب بتصميم مختلف لكل مستوى (Level)."""
     bricks = []
+    pattern = ((level - 1) % 3) + 1
     for row in range(settings.BRICK_ROWS):
-        row_color = settings.BRICK_COLORS[row % len(settings.BRICK_COLORS)]
+        row_color = settings.BRICK_COLORS[(row + level - 1) % len(settings.BRICK_COLORS)]
         for col in range(settings.BRICK_COLS):
+            # المستوى 1: شبكة كاملة
+            # المستوى 2: شكل رقعة الشطرنج (Checkerboard)
+            if pattern == 2 and (row + col) % 2 != 0:
+                continue
+            # المستوى 3: شكل هرمي / قوس
+            if pattern == 3 and (col < row or col >= settings.BRICK_COLS - row):
+                continue
+
             bx = settings.BRICK_OFFSET_LEFT + col * (settings.BRICK_WIDTH + settings.BRICK_PADDING)
             by = settings.BRICK_OFFSET_TOP + row * (settings.BRICK_HEIGHT + settings.BRICK_PADDING)
             bricks.append({
@@ -53,13 +33,37 @@ def new_game():
                 'color': row_color,
                 'alive': True
             })
+    return bricks
+
+
+def new_game(level=1, score=None):
+    """
+    إنشاء وتهيئة حالة جديدة للعبة بكامل عناصرها.
+    """
+    paddle = {
+        'x': (settings.SCREEN_WIDTH - settings.PADDLE_WIDTH) / 2.0,
+        'y': float(settings.PADDLE_INITIAL_Y),
+        'w': settings.PADDLE_WIDTH,
+        'h': settings.PADDLE_HEIGHT,
+        'speed': settings.PADDLE_SPEED
+    }
+
+    speed_boost = (level - 1) * 20.0
+    ball = {
+        'x': settings.SCREEN_WIDTH / 2.0,
+        'y': float(settings.PADDLE_INITIAL_Y - settings.BALL_RADIUS - 2),
+        'vx': settings.BALL_SPEED_X + speed_boost,
+        'vy': settings.BALL_SPEED_Y - speed_boost,
+        'r': settings.BALL_RADIUS
+    }
 
     return {
         'paddle': paddle,
         'ball': ball,
-        'bricks': bricks,
-        'score': settings.INITIAL_SCORE,
+        'bricks': create_bricks(level),
+        'score': settings.INITIAL_SCORE if score is None else score,
         'lives': settings.INITIAL_LIVES,
+        'level': level,
         'game_over': False,
         'game_won': False,
         'paused': False
